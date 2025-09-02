@@ -12,12 +12,19 @@ public class XmlDriver {
         // Using we achieve inversion of control
         // create spring application context
         ApplicationContext applicationContext = new ClassPathXmlApplicationContext("beans.xml");
+//
+//        Student student1 =(Student) applicationContext.getBean("student1");
+//
+//        System.out.println(student1);
+//        Student student2 =(Student) applicationContext.getBean("student2");
+//        System.out.println(student2);
+//
+//        Student student3 =(Student) applicationContext.getBean("student2");
+//        System.out.println(student3);
+//        System.out.println(student2.hashCode() +":"+student3.hashCode());
 
-        Student student1 =(Student) applicationContext.getBean("student1");
+        Student studentRef =(Student) applicationContext.getBean("student3");
+        System.out.println(studentRef);
 
-        System.out.println(student1);
-        Student student2 =(Student) applicationContext.getBean("student2");
-
-        System.out.println(student2);
     }
 }

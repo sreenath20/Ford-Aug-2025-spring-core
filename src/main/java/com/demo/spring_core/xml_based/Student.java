@@ -1,6 +1,9 @@
 package com.demo.spring_core.xml_based;
 
-public class Student {
+import org.springframework.beans.factory.DisposableBean;
+import org.springframework.beans.factory.InitializingBean;
+// lifecycle hooks of spring beans ...
+public class Student implements InitializingBean, DisposableBean {
     private Integer id;
     private String name;
     // student has-a dependency on address
@@ -15,8 +18,9 @@ public class Student {
         this.id = id;
         this.name = name;
     }
-
+    // Constructor injection
     public Student(Integer id, Address address, String name) {
+        System.out.println("Constructor is used to inject address");
         this.id = id;
         this.address = address;
         this.name = name;
@@ -42,7 +46,9 @@ public class Student {
         return address;
     }
 
+    //// setter injection
     public void setAddress(Address address) {
+        System.out.println("Setter is used to inject address");
         this.address = address;
     }
 
@@ -53,5 +59,15 @@ public class Student {
                 ", name='" + name + '\'' +
                 ", address=" + address +
                 '}';
+    }
+
+    @Override
+    public void destroy() throws Exception {
+        System.out.println("De allocating resources");
+    }
+
+    @Override
+    public void afterPropertiesSet() throws Exception {
+        System.out.println("Allocating resources");
     }
 }
